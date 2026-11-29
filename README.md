@@ -1,8 +1,8 @@
 # Tumbleworks — Physics Sandbox
 
-[![make.fun](https://make.fun/badge/competition/best-physics-sandbox-game-20261129-0300)](https://make.fun/c/best-physics-sandbox-game-20261129-0300)
-[![make.fun](https://make.fun/badge/competition/best-physics-sandbox-game-20261129-0300/entry)](https://make.fun/c/best-physics-sandbox-game-20261129-0300)
-[![make.fun](https://make.fun/badge/competition/best-physics-sandbox-game-20261129-0300/entries)](https://make.fun/c/best-physics-sandbox-game-20261129-0300)
+[![make.fun · best-physics-sandbox-game-20261129-0300](https://make.fun/badge/best-physics-sandbox-game-20261129-0300.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
+[![rank](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/chillboy67/mf-physics-sandbox/rank.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
+[![reward](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/chillboy67/mf-physics-sandbox/reward.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
 
 A 2D physics sandbox that runs offline in a desktop browser from static files.
 Build towers, bridges and machines out of beams, crates, balls, wheels, ropes,
