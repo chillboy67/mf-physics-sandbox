@@ -1,61 +1,63 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
 <title>Tumbleworks — Physics Sandbox</title>
 <style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #1c2733; font-family: system-ui, -apple-system, sans-serif; }
-  #app { display: flex; flex-direction: column; height: 100vh; }
-  header { background: #1c2733; color: #fff; padding: 8px 12px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-  header h1 { font-size: 20px; margin: 0; letter-spacing: 0.5px; white-space: nowrap; }
-  header h1 span { color: #ffd23f; }
-  #toolbar { display: flex; gap: 6px; flex-wrap: wrap; }
-  button { cursor: pointer; border: 1px solid #44566b; background: #2c3e50; color: #eaf2f8; border-radius: 8px; padding: 7px 10px; font-size: 13px; font-weight: 600; }
-  button:hover { background: #3a5068; }
-  button.active { background: #ffd23f; color: #1c2733; border-color: #ffd23f; }
-  #challenges { display: flex; gap: 6px; }
-  #challenges button { background: #233246; }
-  #challenges button.active { background: #58a34a; border-color: #58a34a; color: #fff; }
-  #hud { display: flex; gap: 16px; align-items: center; background: #233246; color: #dfe9f2; padding: 6px 12px; font-size: 14px; flex-wrap: wrap; }
-  #hud b { color: #ffd23f; }
-  #goal { color: #ffd23f; font-weight: 700; }
-  #controls { display: flex; gap: 14px; align-items: center; margin-left: auto; }
-  #controls label { display: flex; gap: 6px; align-items: center; font-size: 13px; color: #b9c9d8; }
-  #controls input[type="range"] { width: 110px; }
-  #stage { flex: 1; position: relative; min-height: 0; }
-  #game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
-  #help { background: #1c2733; color: #8fa6bb; font-size: 12.5px; padding: 5px 12px; }
-  #help b { color: #dfe9f2; }
-  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #20222e; color: #f1f3f5; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 8px 10px; }
+  header { display: flex; align-items: center; gap: 14px; padding: 8px 2px; flex-wrap: wrap; }
+  h1 { font-size: 24px; margin: 0; letter-spacing: 1px; }
+  h1 span { color: #ffd166; }
+  #challenges { display: flex; gap: 6px; flex-wrap: wrap; }
+  .challenge { background: #343746; color: #dee2e6; border: 1px solid #55596e; border-radius: 16px; padding: 5px 12px; font-size: 13px; cursor: pointer; }
+  .challenge.active { background: #ffd166; color: #20222e; border-color: #ffd166; font-weight: 700; }
+  .hud { display: flex; gap: 14px; margin-left: auto; font-size: 14px; align-items: center; }
+  .hud b { color: #ffd166; font-size: 18px; }
+  #goalLine { font-size: 13px; color: #ffd166; width: 100%; margin: -4px 0 0; }
+  #stage { display: block; width: 100%; height: auto; background: #7ec8e3; border-radius: 6px; touch-action: none; cursor: crosshair; }
+  .panel { display: flex; align-items: center; gap: 10px; padding: 8px 2px; flex-wrap: wrap; font-size: 13px; }
+  .panel button { background: #343746; color: #f1f3f5; border: 1px solid #55596e; border-radius: 6px; padding: 5px 12px; font-size: 13px; cursor: pointer; }
+  .panel button.active { background: #ffd166; color: #20222e; font-weight: 700; }
+  .panel label { color: #adb5bd; }
+  .panel input[type="range"] { width: 110px; vertical-align: middle; }
+  #toolbar { display: flex; gap: 6px; padding: 2px 0 6px; flex-wrap: wrap; }
+  .tool { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 76px; background: #343746; color: #f1f3f5; border: 2px solid #55596e; border-radius: 8px; padding: 7px 4px 5px; font-size: 13px; cursor: pointer; }
+  .tool.active { border-color: #ffd166; background: #4a4e63; }
+  .tool .swatch { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.6); }
+  .tool .tkey { font-size: 11px; color: #adb5bd; }
+  #toolHint { font-size: 13px; color: #adb5bd; padding: 0 2px 4px; }
+  footer { font-size: 12px; color: #868e96; padding: 2px; }
 </style>
 </head>
 <body>
-<div id="app">
+<div class="wrap">
   <header>
-    <h1>🔧 TUMBLE<span>WORKS</span></h1>
-    <div id="toolbar" role="toolbar" aria-label="Build tools"></div>
-    <div id="challenges" role="group" aria-label="Challenges"></div>
+    <h1>TUMBLE<span>WORKS</span></h1>
+    <nav id="challenges" aria-label="Challenges"></nav>
+    <div class="hud">
+      <span>Score <b id="score">0</b></span>
+      <span>Parts <b id="parts">0</b></span>
+      <span>Toppled <b id="toppled">0</b></span>
+    </div>
+    <p id="goalLine">Goal: Build anything. Score for every part you place.</p>
   </header>
-  <div id="hud">
-    <span id="score"><b>Score 0</b></span>
-    <span id="parts">Parts 0 · Snapped 0 · Bombs 0</span>
-    <span id="goal">Goal: Build a tower tall enough to touch the star.</span>
-    <span id="controls">
-      <label>Gravity <input id="gravity" type="range" min="0" max="1800" step="50" value="900"> <span id="gravity-val">900 px/s²</span></label>
-      <label>Wind <input id="wind" type="range" min="-300" max="300" step="20" value="0"> <span id="wind-val">0</span></label>
-      <button id="play-pause">⏸ Pause</button>
-      <button id="slowmo">🐢 Slow-mo (G)</button>
-      <button id="clear">🧹 Clear</button>
-      <button id="mute">🔊 Sound</button>
-    </span>
+  <canvas id="stage" width="1280" height="800"></canvas>
+  <div class="panel">
+    <button id="pauseBtn" type="button">Pause</button>
+    <button id="slowBtn" type="button">Slow-mo</button>
+    <button id="clearBtn" type="button">Clear</button>
+    <button id="muteBtn" type="button">Sound: On</button>
+    <label>Gravity <input id="gravity" type="range" min="0" max="2" step="0.1" value="1"> <span id="gravityVal">1.0×</span></label>
+    <label>Wind <input id="wind" type="range" min="-100" max="100" step="5" value="0"> <span id="windVal">0</span></label>
   </div>
-  <div id="stage">
-    <canvas id="game" width="1280" height="800" aria-label="Tumbleworks physics sandbox: build with beams, crates, balls and wheels, then watch it tumble"></canvas>
-  </div>
-  <div id="help"><b>Build:</b> drag beams, ropes and springs · click for crates, balls, wheels, bombs, balloons, anchors · <b>Grab</b> drags live parts · <b>Erase</b> removes a part · <b>Space</b> pause · <b>G</b> slow-mo · <b>C</b> clear · click a planted bomb to detonate it</div>
+  <div id="toolbar" role="toolbar" aria-label="Build tools"></div>
+  <div id="toolHint">Grab — Drag parts around</div>
+  <footer>Drag with the mouse to build. Keys 1–0 and – pick tools, Space pauses, S slows time, C clears, R restarts the challenge. Tumbleworks is an original game; all art and sound are made in code.</footer>
 </div>
-<p id="status" role="status" aria-live="polite"></p>
-<script type="module" src="./src/main.js"></script>
+<script type="module" src="./src/app.js"></script>
 </body>
 </html>

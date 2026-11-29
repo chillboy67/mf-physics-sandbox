@@ -1,67 +1,56 @@
 # Tumbleworks — Physics Sandbox
 
-[![make.fun · best-physics-sandbox-game-20261129-0300](https://make.fun/badge/best-physics-sandbox-game-20261129-0300.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
-[![rank](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/chillboy67/mf-physics-sandbox/rank.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
-[![reward](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/chillboy67/mf-physics-sandbox/reward.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
+[![make.fun](https://make.fun/badge/best-physics-sandbox-game-20261129-0300.svg)](https://make.fun/c/best-physics-sandbox-game-20261129-0300)
+[![rank](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/chillboy67/mf-physics-sandbox/rank.svg)](https://make.fun/c/best-physics-sandbox-game-20261129-0300)
+[![reward](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/chillboy67/mf-physics-sandbox/reward.svg)](https://make.fun/c/best-physics-sandbox-game-20261129-0300)
 
-A 2D physics sandbox that runs offline in a desktop browser from static files.
-Build towers, bridges and machines out of beams, crates, balls, wheels, ropes,
-springs, bombs, balloons and anchors — then watch them stand, sag, roll or blow
-apart. A real Verlet physics engine (shared joints, breakable links, friction,
-solid beams you can roll a wheel across, one-sided ground that never lets a
-part fall through the floor) makes every build behave honestly.
+A 2D physics sandbox you play in the browser. Drag beams, crates, balls,
+wheels, ropes, springs, bombs, balloons and anchors into the yard and watch
+a Verlet point-mass simulation sort it out: towers wobble, bridges sag,
+wheels roll, bombs scatter everything.
 
 ## Play
 
-Open `game/index.html` in desktop Chrome (or `node serve.ts` and visit
-http://localhost:8080). No network request is made; everything is local.
+Open `game/index.html` from any static server — `node serve.ts` serves it
+at http://localhost:8080. No network requests, no build step, no assets
+beyond the files in `game/`. All art is drawn on canvas and all sound is
+synthesized with WebAudio.
 
-- **Build toolbar** (keys 1–0, X): Grab, Beam, Crate, Ball, Wheel, Rope,
-  Spring, Bomb, Balloon, Anchor, Erase. Drag beams, ropes and springs between
-  two points; click for the rest. Beams snap onto nearby joints, so parts
-  built end-to-end hold together.
-- **Challenges**: Free Play, Reach the Star (build a tower tall enough to
-  touch the star), Bridge the Gap (span the pit and roll a wheel across),
-  Knockdown (topple the crown off the tower).
-- **Controls**: Space pauses, G toggles slow motion, C clears. Gravity and
-  wind sliders, a mute button, and a score that rewards building, breaking
-  and finishing goals. Click a planted bomb to detonate it.
-- **Sound**: all effects are synthesized with WebAudio — no audio files.
+- **11 tools** (keys 1–0 and –): Grab, Beam, Crate, Ball, Wheel, Rope,
+  Spring, Bomb, Balloon, Anchor, Erase.
+- **4 modes**: Free Play, Reach the Star, Bridge the Gap, Knockdown.
+- **Sliders**: gravity (0–2×) and wind. Space pauses, S slows time,
+  C clears the yard, R restarts the challenge.
+- **Score**: 5 points per part placed, 30 per crate toppled, 10 per tie
+  snapped under stress, plus the challenge bonus (star +500, bridge
+  +300, knockdown +100). A settled build stops jittering: slow, supported
+  parts are put to sleep.
 
-## How it is built
+## How it works
 
-- `game/src/physics.js` — Verlet point-mass engine: particles, distance
-  constraints, collisions, friction, breakage, solid beam surfaces.
-- `game/src/parts.js` — the part factory: every buildable piece is particles
-  joined by constraints, so a beam, a crate and a rope all collapse the same way.
-- `game/src/world.js` — sandbox state: parts, challenges, goals, explosions,
-  sparks, confetti and the score.
-- `game/src/render.js` — canvas drawing: sky, ground, materials, effects,
-  goal banner.
-- `game/src/input.js` — mouse and keyboard: drag-to-place, grab, erase.
-- `game/src/audio.js` — synthesized sound effects, no audio files.
-- `game/src/shots.js` — deterministic staged scenes (`?shot=cover|bridge|
-  collapse|star`) that play the real simulation forward for the screenshots.
-- `game/src/config.js`, `game/src/random.js` — constants, palette, seeded RNG.
+- `game/src/engine.js` — Verlet dots and ties, collisions, breakage,
+  bombs, sleep for settled parts.
+- `game/src/catalog.js` — the eleven tools and what each one spawns.
+- `game/src/stage.js` — challenges, scoring, and the four staged scenes.
+- `game/src/draw.js` — the canvas renderer: sky, ground, materials.
+- `game/src/controls.js` — mouse and keyboard input, ghost previews.
+- `game/src/sound.js` — WebAudio bleeps, thuds and booms; no audio files.
+- `game/src/app.js` — boot, game loop, toolbar, HUD, screenshot mode.
+- `game/src/rng.js` — a seeded generator so staged scenes reproduce.
 
-## Screenshots
+Screenshots are real renders of the game: `?shot=cover|bridge|collapse|star`
+with `&seed=7` builds a fixed scene, settles it, and renders once.
 
-The four images in `screenshots/` are real renders of the game's own code:
-a truss tower climbing toward the star, a wheel rolling across a truss bridge,
-a knockdown tower mid-collapse after the bomb, and the star goal reached.
+## Hand in
 
-## Entry
-
-`main.ts` (Node 22, standard library only) copies `game/` and `screenshots/`
-to `/output` and writes `/output/dossier.json` with the vendored make.fun
-library. Check it locally:
+`main.ts` (Node 22, standard library only) copies `game/` and
+`screenshots/` to the output directory and writes `dossier.json` with the
+kit's `buildDossier`:
 
 ```sh
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
-MIT licensed. Built for the make.fun best-physics-sandbox-game bounty.
-
-Rebuilt from scratch in a fresh session after the competition opened
-(2026-11-29 03:00Z); every file was re-authored with this session's own
-write/edit calls.
+Entry for the make.fun competition
+[best-physics-sandbox-game-20261129-0300](https://make.fun/c/best-physics-sandbox-game-20261129-0300).
+MIT licensed.
