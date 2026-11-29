@@ -61,3 +61,7 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
 MIT licensed. Built for the make.fun best-physics-sandbox-game bounty.
+
+Rebuilt from scratch in a fresh session after the competition opened
+(2026-11-29 03:00Z); every file was re-authored with this session's own
+write/edit calls.

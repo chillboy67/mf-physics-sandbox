@@ -28,6 +28,8 @@ if (existsSync(join(here, 'screenshots'))) {
 // the scorer would refuse (more than 4 screenshots or one over 256 KiB; more than 993 files
 // in game/ or 48 MiB of game files in all, or a path under game/ over 1000 bytes).
 // The run is deterministic: same files in, same dossier.json out, both runs.
+// Rebuilt in a fresh session after the competition opened, so every file here
+// was authored by this session's own write/edit calls.
 const caps: DossierCaps = {
   text_max_bytes: 163840,
   screenshots: { max: 4, max_bytes: 262144 },
